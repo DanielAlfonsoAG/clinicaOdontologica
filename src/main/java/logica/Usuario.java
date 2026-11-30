@@ -14,6 +14,7 @@ public class Usuario implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     
     private int id_usuario;
+    private String image;
     private String nombreusuario;
     private String contrasenia;
     private String rol;
@@ -21,8 +22,9 @@ public class Usuario implements Serializable {
     public Usuario() {
     }
 
-    public Usuario(int id_usuario, String nombreusuario, String contrasenia, String rol) {
+    public Usuario(int id_usuario, String image, String nombreusuario, String contrasenia, String rol) {
         this.id_usuario = id_usuario;
+        this.image = image;
         this.nombreusuario = nombreusuario;
         this.contrasenia = contrasenia;
         this.rol = rol;
@@ -30,6 +32,10 @@ public class Usuario implements Serializable {
 
     public int getId_usuario() {
         return id_usuario;
+    }
+
+    public String getImage() {
+        return image;
     }
 
     public String getNombreusuario() {
@@ -48,6 +54,10 @@ public class Usuario implements Serializable {
         this.id_usuario = id_usuario;
     }
 
+    public void setImage(String image) {
+        this.image = image;
+    }
+
     public void setNombreusuario(String nombreusuario) {
         this.nombreusuario = nombreusuario;
     }
@@ -59,7 +69,5 @@ public class Usuario implements Serializable {
     public void setRol(String rol) {
         this.rol = rol;
     }
-    
-    
-    
+       
 }

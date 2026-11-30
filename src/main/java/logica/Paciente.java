@@ -13,6 +13,8 @@ public class Paciente extends Persona implements Serializable{
     private boolean eps;
     private String tipo_sangre;
     @OneToOne
+    private Usuario unUsuario;
+    @OneToOne
     private Responsable unResponsable;
     @OneToMany(mappedBy = "pacien")
     private List<Turno>listaTurnos;
@@ -20,10 +22,11 @@ public class Paciente extends Persona implements Serializable{
     public Paciente() {
     }
 
-    public Paciente(boolean eps, String tipo_sangre, Responsable unResponsable, List<Turno> listaTurnos, int id, String dni, String nombre, String apellidos, String telefono, String direccion, String fecha_nac) {
+    public Paciente(boolean eps, String tipo_sangre, Usuario unUsuario, Responsable unResponsable, List<Turno> listaTurnos, int id, String dni, String nombre, String apellidos, String telefono, String direccion, String fecha_nac) {
         super(id, dni, nombre, apellidos, telefono, direccion, fecha_nac);
         this.eps = eps;
         this.tipo_sangre = tipo_sangre;
+        this.unUsuario = unUsuario;
         this.unResponsable = unResponsable;
         this.listaTurnos = listaTurnos;
     }
@@ -34,6 +37,10 @@ public class Paciente extends Persona implements Serializable{
 
     public void setTipo_sangre(String tipo_sangre) {
         this.tipo_sangre = tipo_sangre;
+    }
+
+    public void setUnUsuario(Usuario unUsuario) {
+        this.unUsuario = unUsuario;
     }
 
     public void setUnResponsable(Responsable unResponsable) {
@@ -52,6 +59,10 @@ public class Paciente extends Persona implements Serializable{
         return tipo_sangre;
     }
 
+    public Usuario getUnUsuario() {
+        return unUsuario;
+    }
+
     public Responsable getUnResponsable() {
         return unResponsable;
     }
@@ -59,5 +70,7 @@ public class Paciente extends Persona implements Serializable{
     public List<Turno> getListaTurnos() {
         return listaTurnos;
     }
+
+    
     
 }

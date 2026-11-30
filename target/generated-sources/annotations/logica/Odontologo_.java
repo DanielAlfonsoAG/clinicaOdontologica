@@ -8,7 +8,7 @@ import logica.Horario;
 import logica.Turno;
 import logica.Usuario;
 
-@Generated(value="EclipseLink-2.7.12.v20230209-rNA", date="2024-12-15T22:25:00")
+@Generated(value="EclipseLink-2.7.12.v20230209-rNA", date="2025-05-29T21:42:27")
 @StaticMetamodel(Odontologo.class)
 public class Odontologo_ extends Persona_ {
 

@@ -12,8 +12,10 @@ persistencia\OdontologoJpaController.class
 com\mycompany\clinicaodontologica\svHorario.class
 logica\Turno_.class
 persistencia\exceptions\PreexistingEntityException.class
+com\mycompany\clinicaodontologica\svDescarga.class
 persistencia\exceptions\IllegalOrphanException.class
 com\mycompany\clinicaodontologica\svEliminarturno.class
+logica\Datos.class
 persistencia\SecretarioJpaController.class
 logica\Odontologo.class
 logica\Paciente.class
@@ -34,6 +36,7 @@ com\mycompany\clinicaodontologica\svMiTurno.class
 logica\Odontologo_.class
 com\mycompany\clinicaodontologica\svEdithorario.class
 logica\Persona.class
+com\mycompany\clinicaodontologica\svRegistroUsuarios.class
 logica\Secretario_.class
 persistencia\UsuarioJpaController.class
 com\mycompany\clinicaodontologica\svResponsable.class
@@ -41,9 +44,11 @@ com\mycompany\clinicaodontologica\svEditodonto.class
 persistencia\ControladoraPersistencia.class
 com\mycompany\clinicaodontologica\svOdontologo.class
 logica\Responsable_.class
+logica\Datos_.class
 com\mycompany\clinicaodontologica\svEliminarpacien.class
 persistencia\HorarioJpaController.class
 logica\Horario.class
+persistencia\DatosJpaController.class
 logica\Secretario.class
 com\mycompany\clinicaodontologica\svEditsecretario.class
 persistencia\PersonaJpaController.class

@@ -26,7 +26,7 @@
                                 <h4>Alta Turnos</h4>
                             </div>
                             <div class="card-body">
-                                <form action="svTurno" method="POST">
+                                <form action="svTurno" method="POST" enctype="multipart/form-data">
                                             <div class="row mb-3">
                                                 <div class="col-md-3">
                                                     <div class="form-floating">
@@ -96,6 +96,12 @@
                                                             %>
                                                         </select>
                                                         <label for="inputUser">Paciente</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-floating">
+                                                        <input class="form-control" name = "archivo" id="archivo" type="file" placeholder="Ingrese la historia clinica" required/>
+                                                        <label for="inputUser">Historia clinica</label>
                                                     </div>
                                                 </div>        
                                             </div>

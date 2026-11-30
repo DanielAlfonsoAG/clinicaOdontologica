@@ -21,6 +21,7 @@ import logica.Controladora;
 import logica.Paciente;
 import logica.Responsable;
 import logica.Turno;
+import logica.Usuario;
 
 /**
  *
@@ -62,7 +63,9 @@ public class svPaciente extends HttpServlet {
         String tiposangre = request.getParameter("tiposangre");
         boolean eps = Boolean.parseBoolean(request.getParameter("eps"));
         int id_responsable = Integer.parseInt(request.getParameter("responsable"));
+        int id_usuario = Integer.parseInt(request.getParameter("id_usuario"));
         Responsable res = control.traerResponsable(id_responsable);
+        Usuario usu = control.traerUsuario(id_usuario);
         String errorMessage = null;
         //En esta seccion nos ayuda a validar que los datos no tengan fechas anteriores, que la hora de inicio y fin sean coherentes y 
         //que en el espacio de trabajo se tenga que seleccionar una parte de su contenido osea que no este vacio.
@@ -85,7 +88,7 @@ public class svPaciente extends HttpServlet {
         }
         else{
         
-        control.crearPaciente(dni, nombre, apellidos, telefono, direccion, fechanac, tiposangre, eps, res);
+        control.crearPaciente(dni, nombre, apellidos, telefono, direccion, fechanac, tiposangre, eps, res, usu);
         
         response.sendRedirect("svPaciente");
         }

@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package persistencia;
 
 import java.util.Base64;
@@ -11,6 +7,7 @@ import java.util.logging.Logger;
 import javax.persistence.EntityManager;
 import javax.persistence.NoResultException;
 import javax.persistence.Query;
+import logica.Datos;
 import logica.Horario;
 import logica.Odontologo;
 import logica.Paciente;
@@ -33,6 +30,7 @@ public class ControladoraPersistencia {
     SecretarioJpaController secreJPA = new SecretarioJpaController();
     TurnoJpaController turnJPA = new TurnoJpaController();
     UsuarioJpaController usuJPA = new UsuarioJpaController();
+    DatosJpaController datJPA = new DatosJpaController();
 
     public List<Usuario> getUsuario() {
         return usuJPA.findUsuarioEntities();
@@ -230,7 +228,7 @@ public class ControladoraPersistencia {
         EntityManager em = turnJPA.getEntityManager();
         String fechaBuscar = fActual.substring(0, 10); // Obtiene solo la fecha en formato "yyyy-MM-dd"
         
-        Query query = em.createQuery("SELECT t FROM Turno t WHERE t.fecha LIKE :fechaBuscar AND t.odonto.unUsuario.id_usuario = :idUsu ORDER BY t.fecha");
+        Query query = em.createQuery("SELECT t FROM Turno t WHERE t.fecha LIKE :fechaBuscar AND (t.odonto.unUsuario.id_usuario = :idUsu OR t.pacien.unUsuario.id_usuario = :idUsu) ORDER BY t.fecha");
         query.setParameter("fechaBuscar", fechaBuscar + "%");
         query.setParameter("idUsu", idUsu);
         
@@ -260,6 +258,10 @@ public class ControladoraPersistencia {
         byte[] arregloByteDecodificado = Base64.getDecoder().decode(contrasenia);
         String textoDecodificado = new String(arregloByteDecodificado);
         return textoDecodificado;
+    }
+
+    public Datos traerDatos(int id) {
+        return datJPA.findDatos(id);
     }
 
 }

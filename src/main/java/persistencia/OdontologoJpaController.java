@@ -188,5 +188,5 @@ public class OdontologoJpaController implements Serializable {
             em.close();
         }
     }
-    
+
 }

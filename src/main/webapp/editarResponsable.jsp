@@ -30,7 +30,7 @@
                                     Seccion para modificar los datos de un usuario en el sistema
                                 </p>
                                 <% Responsable respon = (Responsable) request.getSession().getAttribute("responEditar");%>
-                                <form action="svEditresponsable" method="POST">
+                                <form action="svEditrespon" method="POST">
                                             <div class="row mb-3">
                                                 <div class="col-md-6">
                                                     <div class="form-floating">

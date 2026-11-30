@@ -18,6 +18,7 @@ public class Turno implements Serializable {
     private String fecha;
     private String hora;
     private String tratamiento;
+    private String archivo;
     
     @ManyToOne
     @JoinColumn(name="id_odonto")
@@ -30,11 +31,12 @@ public class Turno implements Serializable {
     public Turno() {
     }
 
-    public Turno(int id_turno, String fecha, String hora, String tratamiento, Odontologo odonto, Paciente pacien) {
+    public Turno(int id_turno, String fecha, String hora, String tratamiento, String archivo, Odontologo odonto, Paciente pacien) {
         this.id_turno = id_turno;
         this.fecha = fecha;
         this.hora = hora;
         this.tratamiento = tratamiento;
+        this.archivo = archivo;
         this.odonto = odonto;
         this.pacien = pacien;
     }
@@ -53,6 +55,10 @@ public class Turno implements Serializable {
 
     public String getTratamiento() {
         return tratamiento;
+    }
+
+    public String getArchivo() {
+        return archivo;
     }
 
     public Odontologo getOdonto() {
@@ -77,6 +83,10 @@ public class Turno implements Serializable {
 
     public void setTratamiento(String tratamiento) {
         this.tratamiento = tratamiento;
+    }
+
+    public void setArchivo(String archivo) {
+        this.archivo = archivo;
     }
 
     public void setOdonto(Odontologo odonto) {

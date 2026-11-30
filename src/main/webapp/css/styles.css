@@ -103,6 +103,25 @@ body {
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 }
+.profile-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 150px; /* Tamaño del contenedor */
+      height: 150px; /* Tamaño del contenedor */
+      border-radius: 50%; /* Hace que el contenedor sea circular */
+      overflow: hidden; /* Oculta cualquier parte de la imagen que salga del círculo */
+      border: 3px solid #fff; /* Borde del círculo */
+      background-color: #f0f0f0; /* Fondo por si no hay imagen */
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5); /* Sombra opcional */
+    }
+
+    /* Imagen dentro del círculo */
+    .profile-container img {
+      width: 100%; /* Asegura que la imagen ocupe todo el contenedor */
+      height: 100%; /* Asegura que la imagen ocupe todo el contenedor */
+      object-fit: cover; /* Ajusta la imagen para que se recorte proporcionalmente */
+    }
 
 hr {
   margin: 1rem 0;

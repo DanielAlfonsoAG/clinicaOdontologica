@@ -3,14 +3,31 @@
                 <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
                     <div class="sb-sidenav-menu">
                         <div class="nav">
-                            <a class="nav-link" href="index.jsp">
-                                <div class="sb-nav-link-icon"><i class="fa-solid fa-ellipsis"></i></div>
-                                Menú Principal
-                            </a>
+                            <center>
+                                <%
+                                if (request.getSession().getAttribute("image") == null) { 
+                                %>
+                                <div class="profile-container">
+                                    <img src="img/perfil.png" alt="alt"/>
+                                </div>
+                                <br>
+                                <%=request.getSession().getAttribute("usuario")%>
+                                <br>
+                                <%
+                                }else{ 
+                                %>
+                                <div class="profile-container">
+                                    <img src="<%=request.getSession().getAttribute("image")%>" alt="alt"/>
+                                </div>
+                                <br>
+                                <%=request.getSession().getAttribute("usuario")%>
+                                <br>
+                                <% } %>
+                            </center>
                             <div class="sb-sidenav-menu-heading">Interface</div>
                              <%
                                  String rol = (String) request.getSession().getAttribute("rol");
-                                 if ("Admin".equals(rol) || "Paciente".equals(rol)) {
+                                 if ("Admin".equals(rol)) {
                                     %>   
                             <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#pagesCollapseAuth" aria-expanded="false" aria-controls="pagesCollapseAuth">
                                 <i class="fa-solid fa-user-check"></i> Autenticacion
@@ -20,11 +37,10 @@
                                 <nav class="sb-sidenav-menu-nested nav">
                                     <a class="nav-link" href="svUsuario"><i class="fa-solid fa-user"></i> Ver Usuarios</a>
                                     <a class="nav-link" href="altaUsuario.jsp"><i class="fa-solid fa-user"></i> Alta Usuarios</a>
-                                    <a class="nav-link" href="password.jsp"><i class="fa-solid fa-passport"></i> Recuperar Contraseña</a>
                                 </nav>
                             </div>
                             <% }%>
-                            <% if ("Admin".equals(rol) || "Secretario".equals(rol) || "Odontologo".equals(rol) || "Paciente".equals(rol)) {
+                            <% if ("Admin".equals(rol) || "Secretario".equals(rol) || "Odontologo".equals(rol)) {
                                     %> 
                             <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayouts" aria-expanded="false" aria-controls="collapseLayouts">
                                 <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
@@ -58,7 +74,25 @@
                                 </nav>
                             </div>
                             <% }%>
-                            <% if ("Admin".equals(rol) || "Secretario".equals(rol) || "Odontologo".equals(rol) || "Paciente".equals(rol)) {
+                            <% if ("Paciente".equals(rol)) {
+                            %>
+                            <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseturnos" aria-expanded="false" aria-controls="collapseturnos">
+                                <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
+                                Turnos
+                                <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                            </a>
+                            <div class="collapse" id="collapseturnos" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
+                                <nav class="sb-sidenav-menu-nested nav">
+                             <form class="nav-link" name="MisCasos" action="svMiTurno" method="POST">
+                                <button class="dropdown-item" title="Editar Registro">
+                                   Ver Turnos
+                                </button>
+                                <input type="Hidden" name="id" value="<%=request.getSession().getAttribute("id_usuario")%>">
+                            </form>
+                                </nav>
+                            </div>
+                             <%}%>        
+                            <% if ("Admin".equals(rol) || "Secretario".equals(rol)) {
                                     %> 
                             <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseturnos" aria-expanded="false" aria-controls="collapseturnos">
                                 <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>

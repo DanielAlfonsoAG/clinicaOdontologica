@@ -1,4 +1,5 @@
 
+<%@page import="logica.Usuario"%>
 <%@page import="java.util.List"%>
 <%@page import="java.util.ArrayList"%>
 <%@page import="logica.Responsable"%>
@@ -124,6 +125,25 @@
                                                     %>
                                                 </select>
                                                 <label for="inputUser">Responsable</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-floating">
+                                                <%  
+                                                    List<Usuario> listaUsuarios = new ArrayList<Usuario>();
+                                                    listaUsuarios = control.getUsuario();
+                                                %>    
+                                                <select class="form-control" id="id_usuario" name="id_usuario" required>
+                                                    <option value="">--- Seleccione---</option>
+                                                    <%
+                                                        for (Usuario usu : listaUsuarios) {
+                                                    %>
+                                                    <option value="<%=usu.getId_usuario()%>"><%=usu.getNombreusuario()%></option>
+                                                    <%
+                                                        }
+                                                    %>
+                                                </select>
+                                                <label for="inputUser">Usuario</label>
                                             </div>
                                         </div>
                                     </div>

@@ -51,6 +51,7 @@ public class svLogin extends HttpServlet {
         processRequest(request, response);
         String usuario = request.getParameter("usuario");
         String contrasenia = request.getParameter("contrasenia");
+        String image = control.comprobarImage(usuario, contrasenia);
         int id_usuario = control.comprobarId(usuario, contrasenia);
         String rol = control.comprobarRol(usuario,contrasenia);
         boolean error = true;
@@ -61,6 +62,7 @@ public class svLogin extends HttpServlet {
         if (validacion) {
             error = false;
             misession.setAttribute("id_usuario", id_usuario);
+            misession.setAttribute("image", image);
             misession.setAttribute("usuario", usuario);
             misession.setAttribute("rol", rol);
             response.sendRedirect("index.jsp");

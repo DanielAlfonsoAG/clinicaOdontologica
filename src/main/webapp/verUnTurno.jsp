@@ -48,7 +48,7 @@
                                     <% Turno listaTurnos = (Turno) request.getSession().getAttribute("listaTurnos");%>
                                     <tbody>
                                         <tr>
-                                            <td><%=listaTurnos.getFecha()%></td>
+                                            <td><%=listaTurnos.getId_turno()%></td>
                                             <td><%=listaTurnos.getFecha()%></td>
                                             <td><%=listaTurnos.getHora()%></td>
                                             <td><%=listaTurnos.getTratamiento()%></td>

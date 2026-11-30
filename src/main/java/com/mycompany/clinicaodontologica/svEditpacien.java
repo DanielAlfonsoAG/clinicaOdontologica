@@ -60,8 +60,9 @@ public class svEditpacien extends HttpServlet {
         
         boolean eps = Boolean.parseBoolean(request.getParameter("eps"));
         int id_responsable = Integer.parseInt(request.getParameter("responsable"));
+        int id_usuario = Integer.parseInt(request.getParameter("id_usuario"));
         Responsable res = control.traerResponsable(id_responsable);
-        
+        Usuario usu = control.traerUsuario(id_usuario);
         Paciente pacien = (Paciente) request.getSession().getAttribute("pacienEditar");
         
         String errorMessage = null;
@@ -95,6 +96,7 @@ public class svEditpacien extends HttpServlet {
         pacien.setTipo_sangre(tiposangre);
         pacien.setEps(eps);
         pacien.setUnResponsable(res);
+        pacien.setUnUsuario(usu);
        
         control.editarPaciente(pacien);
         response.sendRedirect("svPaciente");

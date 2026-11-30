@@ -31,6 +31,7 @@
                                             <th>Tratamiento</th>
                                             <th>Nombre y Apellidos del Odontologo</th>
                                             <th>Nombre y Apellidos del Paciente</th>
+                                            <th>Historia Clinica</th>
                                             <th width="10%">Acciones</th>
                                         </tr>
                                     </thead>
@@ -42,6 +43,7 @@
                                             <th>Tratamiento</th>
                                             <th>Nombre y Apellidos del Odontologo</th>
                                             <th>Nombre y Apellidos del Paciente</th>
+                                            <th>Historia Clinica</th>
                                             <th>Acciones</th>
                                         </tr>
                                     </tfoot>
@@ -55,6 +57,7 @@
                                             <td><%=tur.getTratamiento()%></td>
                                             <td><%=tur.getOdonto().getNombre()%> <%=tur.getOdonto().getApellidos()%></td>
                                             <td><%=tur.getPacien().getNombre()%> <%=tur.getPacien().getApellidos()%></td>
+                                            <td><a class="btn btn-outline-info btn-block" href="svDescarga?id=<%=tur.getId_turno()%>">Descargar archivo<i class="fa fa-download" aria-hidden="true"></i></a></td>
                                             <td>
                                                 <% String rol = (String) request.getSession().getAttribute("rol");
                                                     if ("Admin".equals(rol) || "Secretario".equals(rol) || "Odontologo".equals(rol)) {

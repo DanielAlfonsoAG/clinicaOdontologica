@@ -7,6 +7,7 @@ package logica;
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
+import javax.servlet.http.Part;
 import persistencia.ControladoraPersistencia;
 /**
  *
@@ -42,11 +43,12 @@ public class Controladora {
         return controlPersis.listaTurnosHoy(idUsu,fActual);
     }  
 
-    public void crearUsuario(String nombreUsuario, String contrasenia, String rol) {
+    public void crearUsuario(String nombreUsuario, String contrasenia, String rol, Part part) {
        Usuario usu = new Usuario();
        usu.setNombreusuario(nombreUsuario);
        usu.setContrasenia(contrasenia);
        usu.setRol(rol);
+       usu.setImage("img/" + part.getSubmittedFileName());
        controlPersis.crearUsuario(usu);
     }
     public void borrarUsuario(int id){
@@ -82,7 +84,7 @@ public class Controladora {
         return "";
     }
 
-    public void crearPaciente(String dni, String nombre, String apellidos, String telefono, String direccion, String fechanac, String tiposangre, boolean eps, Responsable res) {
+    public void crearPaciente(String dni, String nombre, String apellidos, String telefono, String direccion, String fechanac, String tiposangre, boolean eps, Responsable res, Usuario usu) {
         Paciente pac = new Paciente();
         pac.setDni(dni);
         pac.setNombre(nombre);
@@ -93,17 +95,19 @@ public class Controladora {
         pac.setTipo_sangre(tiposangre);
         pac.setEps(eps);
         pac.setUnResponsable(res);
+        pac.setUnUsuario(usu);
         
         controlPersis.crearPaciente(pac);
     }
 
-    public void crearTurno(String fecha, String hora, String tratamiento, Odontologo odont, Paciente pacien) {
+    public void crearTurno(String fecha, String hora, String tratamiento, Odontologo odont, Paciente pacien, Part part) {
      Turno Tur = new Turno();
         Tur.setFecha(fecha);
         Tur.setHora(hora);
         Tur.setTratamiento(tratamiento);
         Tur.setOdonto(odont);
         Tur.setPacien(pacien);
+        Tur.setArchivo("archivos/" + part.getSubmittedFileName());
 
         controlPersis.crearTurno(Tur);   
     }
@@ -246,7 +250,7 @@ public class Controladora {
         List<Turno> listaTurnos = new ArrayList<Turno>();
         List<Turno> listaAllTurnos = controlPersis.getTurno();
         for (Turno tur:listaAllTurnos) {
-            if (tur.getOdonto().getUnUsuario().getId_usuario()== idUsu ) {
+            if (tur.getOdonto().getUnUsuario().getId_usuario()== idUsu || tur.getPacien().getUnUsuario().getId_usuario() == idUsu) {
                     listaTurnos.add(tur);
             }
         }
@@ -257,6 +261,31 @@ public class Controladora {
         byte[] arregloByteDecodificado = Base64.getDecoder().decode(contrasenia);
         String textoDecodificado = new String(arregloByteDecodificado);
         return textoDecodificado;
+    }
+
+    public Datos traerDatos(int id) {
+        return controlPersis.traerDatos(id);
+    }
+
+    public void RegistrarUsuarios(String nombreusuario, String contrasenia, String rol) {
+        Usuario usu = new Usuario();
+        usu.setNombreusuario(nombreusuario);
+        usu.setContrasenia(contrasenia);
+        usu.setRol(rol);
+        controlPersis.crearUsuario(usu);
+    }
+
+    public String comprobarImage(String usuario, String contrasenia) {
+        List<Usuario> listaUsuario = new ArrayList<Usuario>();
+       listaUsuario = controlPersis.getUsuario();
+        for (Usuario usu:listaUsuario) {
+            if (usu.getNombreusuario().equals(usuario)) {
+                if (desencriptarpassword(usu.getContrasenia()).equals(contrasenia)) {
+                    return usu.getImage();
+                }
+            }
+        }
+        return "";
     }
     
 }

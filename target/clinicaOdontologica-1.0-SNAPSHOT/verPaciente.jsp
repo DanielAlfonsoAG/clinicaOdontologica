@@ -37,6 +37,7 @@
                                             <th>Tipo de sangre</th>
                                             <th>Eps</th>
                                             <th>Responsable</th>
+                                            <th>Usuario</th>
                                             <th width="10%">Acciones</th>
                                         </tr>
                                     </thead>
@@ -52,6 +53,7 @@
                                             <th>Tipo de sangre</th>
                                             <th>Eps</th>
                                             <th>Responsable</th>
+                                            <th>Usuario</th>
                                             <th>Acciones</th>
                                         </tr>
                                     </tfoot>
@@ -72,9 +74,10 @@
                                             <td><%=pac.getTipo_sangre()%></td>
                                             <td><%=pac.isEps()%></td>
                                             <td><%=pac.getUnResponsable().getNombre()%></td>
+                                            <td><%=pac.getUnUsuario().getNombreusuario()%></td>
                                             <td>
                                                 <% String rol = (String) request.getSession().getAttribute("rol");
-                                                    if ("Admin".equals(rol)) {
+                                                    if ("Admin".equals(rol) || "Secretario".equals(rol)) {
                                                 %> 
                                                 <form name="eliminar" action="svEliminarpacien" method="POST" style="float: left; margin-right: 10px">
                                                     <button class="btn btn-outline-danger btn-block" title="Eliminar Registro">
@@ -82,13 +85,13 @@
                                                     </button>
                                                     <input type="Hidden" name="id_pacien" id="id_pacien" value="<%=pac.getId()%>">
                                                 </form>
-                                                <% }%>
                                                 <form name="editar" action="svEditpacien" method="GET">
                                                     <button class="btn btn-outline-info btn-block" title="Editar Registro">
                                                         
                                                     </button>
                                                     <input type="Hidden" name="id_pacien" id="id_pacien" value="<%=pac.getId()%>">
                                                 </form>
+                                                <% }%> 
                                             </td>
                                         </tr>
                                         <% }%>

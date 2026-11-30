@@ -57,7 +57,7 @@
               </form>
                         
                 <!--Formulario de Registro-->
-              <form action="svUsuario" method="POST" class="formulario__Registro">
+              <form action="svRegistroUsuarios" method="POST" class="formulario__Registro" enctype="multipart/form-data">
                 <h2>Registrarse</h2>
                 <input type="text" placeholder="Usuario" name="nombreusuario" id="nombreusuario" required>
                 <input type="password" placeholder="Contraseña" name="contrasenia" id="contrasenia" required>
