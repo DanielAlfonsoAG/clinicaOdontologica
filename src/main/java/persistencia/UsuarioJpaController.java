@@ -31,7 +31,7 @@ public class UsuarioJpaController implements Serializable {
         return emf.createEntityManager();
     }
     public UsuarioJpaController(){
-            emf = Persistence.createEntityManagerFactory("clinicaOdontologicaPU");
+            emf = JPAUtil.getEntityManagerFactory();
     }
     public void create(Usuario usuario) {
         EntityManager em = null;

@@ -31,7 +31,7 @@ public class HorarioJpaController implements Serializable {
         return emf.createEntityManager();
     }
     public HorarioJpaController(){
-        emf = Persistence.createEntityManagerFactory("clinicaOdontologicaPU");
+        emf = JPAUtil.getEntityManagerFactory();
     }
     public void create(Horario horario) {
         EntityManager em = null;

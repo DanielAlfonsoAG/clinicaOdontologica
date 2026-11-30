@@ -33,7 +33,7 @@ public class OdontologoJpaController implements Serializable {
         return emf.createEntityManager();
     }
     public OdontologoJpaController(){
-        emf = Persistence.createEntityManagerFactory("clinicaOdontologicaPU");
+        emf = JPAUtil.getEntityManagerFactory();
     }
     public void create(Odontologo odontologo) {
         if (odontologo.getListaTurnos() == null) {

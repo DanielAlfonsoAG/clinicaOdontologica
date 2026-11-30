@@ -31,7 +31,7 @@ public class ResponsableJpaController implements Serializable {
         return emf.createEntityManager();
     }
     public ResponsableJpaController(){
-        emf = Persistence.createEntityManagerFactory("clinicaOdontologicaPU");
+        emf = JPAUtil.getEntityManagerFactory();
     }
     public void create(Responsable responsable) {
         EntityManager em = null;

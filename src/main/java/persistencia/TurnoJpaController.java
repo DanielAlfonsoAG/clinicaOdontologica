@@ -33,7 +33,7 @@ public class TurnoJpaController implements Serializable {
         return emf.createEntityManager();
     }
     public TurnoJpaController(){
-        emf = Persistence.createEntityManagerFactory("clinicaOdontologicaPU");
+        emf = JPAUtil.getEntityManagerFactory();
     }
     public void create(Turno turno) {
         EntityManager em = null;
