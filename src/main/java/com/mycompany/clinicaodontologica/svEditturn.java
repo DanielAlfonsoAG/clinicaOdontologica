@@ -133,7 +133,7 @@ public class svEditturn extends HttpServlet {
                 datos= control.traerDatos(2);
                 String pathFiles= datos.getRuta();
                 File uploads = new File(pathFiles);
-                
+                Files.createDirectories(uploads.toPath());
                 String archivos_SAVE = saveFile(part, uploads);
             }
             

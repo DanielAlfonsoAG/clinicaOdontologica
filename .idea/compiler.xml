@@ -12,7 +12,7 @@
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
-      <module name="clinicaOdontologica" options="-endorseddirs &quot;D:\Trabajos Danielito el crack\GitHub\clinicaOdontologica\target/endorsed&quot;" />
+      <module name="clinicaOdontologica" options="" />
     </option>
   </component>
 </project>

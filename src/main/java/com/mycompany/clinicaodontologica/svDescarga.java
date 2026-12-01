@@ -1,95 +1,89 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
- */
 package com.mycompany.clinicaodontologica;
 
 import java.io.IOException;
-import java.io.PrintWriter;
-import java.util.ArrayList;
-import java.util.List;
-import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
-import logica.Turno;
-import logica.Controladora;
-import logica.Datos;
-import logica.Usuario;
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import javax.servlet.RequestDispatcher;
-import javax.servlet.annotation.MultipartConfig;
-import javax.servlet.http.Part;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import logica.Controladora;
+import logica.Turno;
 
-/**
- *
- * @author agude
- */
 @WebServlet(name = "svDescarga", urlPatterns = {"/svDescarga"})
-@MultipartConfig
 public class svDescarga extends HttpServlet {
-    
-    Controladora control = new Controladora();
 
-    protected void processRequest(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-    }
+    private final Controladora control = new Controladora();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        int id = Integer.parseInt(request.getParameter("id"));
-        Turno Tur = control.traerTurno(id);
-        String filePath = "C:/Users/Dani/Downloads/clinicaOdontologica/src/main/webapp/"+Tur.getArchivo();
 
-        if (filePath != null) {
-        File file = new File(filePath);
-
-        if (file.exists() && file.isFile()) {
-            // Configuración de la respuesta para descarga
-            response.setContentType("application/octet-stream");
-            response.setHeader("Content-Disposition", "attachment;filename=" + file.getName());
-
-            try (FileInputStream inStream = new FileInputStream(file);
-                 OutputStream outStream = response.getOutputStream()) {
-
-                byte[] buffer = new byte[4096];
-                int bytesRead;
-
-                while ((bytesRead = inStream.read(buffer)) != -1) {
-                    outStream.write(buffer, 0, bytesRead);
-                }
-            }
-        } else {
-            response.getWriter().println("Archivo no encontrado.");
+        int id;
+        try {
+            id = Integer.parseInt(request.getParameter("id"));
+        } catch (NumberFormatException e) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "ID inválido");
+            return;
         }
-    } else {
-        response.getWriter().println("ID de archivo inválido o archivo no encontrado.");
-    }
-    }
-    
-    
 
-    @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-        
-    }
+        Turno turno = control.traerTurno(id);
+        if (turno == null || turno.getArchivo() == null
+                || turno.getArchivo().trim().isEmpty()) {
+            response.sendError(HttpServletResponse.SC_NOT_FOUND, "Archivo no encontrado");
+            return;
+        }
 
-    @Override
-    public String getServletInfo() {
-        return "Short description";
-    }
+        // En Railway esta variable apunta al volumen, por ejemplo: /data.
+        String root = System.getenv("RAILWAY_VOLUME_MOUNT_PATH");
 
+        // Permite probar localmente en un Tomcat desplegado desde el IDE.
+        if (root == null || root.trim().isEmpty()) {
+            root = getServletContext().getRealPath("/");
+        }
+
+        if (root == null || root.trim().isEmpty()) {
+            response.sendError(
+                    HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
+                    "No se encontró la ruta de almacenamiento"
+            );
+            return;
+        }
+
+        Path base = Paths.get(root).toAbsolutePath().normalize();
+
+        // La base de datos debería guardar algo como "archivos/Reporte.pdf".
+        String rutaRelativa = turno.getArchivo().replace('\\', '/');
+        Path archivo = base.resolve(rutaRelativa).normalize();
+
+        // Evita que una ruta manipulada permita acceder a archivos fuera del volumen.
+        if (!archivo.startsWith(base) || !Files.isRegularFile(archivo)) {
+            response.sendError(HttpServletResponse.SC_NOT_FOUND, "Archivo no encontrado");
+            return;
+        }
+
+        String tipo = getServletContext().getMimeType(archivo.getFileName().toString());
+        response.setContentType(
+                tipo != null ? tipo : "application/octet-stream"
+        );
+        response.setHeader(
+                "Content-Disposition",
+                "attachment; filename=\"" + archivo.getFileName().toString() + "\""
+        );
+
+        try (InputStream entrada = Files.newInputStream(archivo);
+             OutputStream salida = response.getOutputStream()) {
+
+            byte[] buffer = new byte[4096];
+            int bytesLeidos;
+
+            while ((bytesLeidos = entrada.read(buffer)) != -1) {
+                salida.write(buffer, 0, bytesLeidos);
+            }
+        }
+    }
 }

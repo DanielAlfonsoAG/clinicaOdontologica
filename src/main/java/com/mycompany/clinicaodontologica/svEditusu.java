@@ -97,7 +97,7 @@ public class svEditusu extends HttpServlet {
                 datos= control.traerDatos(1);
                 String pathFiles= datos.getRuta();
                 File uploads = new File(pathFiles);
-                
+                Files.createDirectories(uploads.toPath());
                 String archivo = saveFile(part, uploads);
             }
         
