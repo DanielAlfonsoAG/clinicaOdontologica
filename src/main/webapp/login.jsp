@@ -44,13 +44,14 @@
                 <button type="submit">Entrar</button>
                 <br>
                     <%
-                       boolean error = (boolean) request.getSession().getAttribute("error");
-                       if (error == true) {
-                               %>
+                        Boolean error = (Boolean) request.getSession().getAttribute("error");
+                        if (Boolean.TRUE.equals(error)) {
+                    %>
                                 <div class="alert alert-danger" role="alert">
                                     El Usuario o la contraseña son incorrectos!
                                 </div>
                                 <%
+                                session.removeAttribute("error");
                            }
                    %>
                   
