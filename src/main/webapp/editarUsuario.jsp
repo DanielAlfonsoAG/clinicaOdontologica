@@ -27,26 +27,33 @@
                                 </p>
                                 <% Usuario usu = (Usuario) request.getSession().getAttribute("usuEditar");
                                 %>
-                                <center>
-                                    <%
-                                        if (usu.getImage() == "img/") {
-                                    %>
-                                    <div class="profile-container">
-                                        <img src="img/perfil.png" alt="alt"/>
-                                    </div>
-                                    <br>
-                                    <%=usu.getNombreusuario()%>
-                                    <br>
-                                    <%
+                                <%
+                                    String rutaImagen = usu.getImage();
+
+                                    boolean sinImagen = rutaImagen == null
+                                            || rutaImagen.trim().isEmpty()
+                                            || "img/".equals(rutaImagen);
+
+                                    String srcImagen;
+                                    if (sinImagen) {
+                                        srcImagen = request.getContextPath() + "/img/perfil.png";
                                     } else {
-                                    %>
+                                        srcImagen = request.getContextPath()
+                                                + "/svImagen?path="
+                                                + java.net.URLEncoder.encode(rutaImagen, "UTF-8");
+                                    }
+                                %>
+
+                                <center>
                                     <div class="profile-container">
-                                        <img src="<%=usu.getImage()%>" width="30%" height="30%" alt="alt"/>
+                                        <img src="<%= srcImagen %>"
+                                             width="30%"
+                                             height="30%"
+                                             alt="Imagen de <%= usu.getNombreusuario() %>">
                                     </div>
                                     <br>
-                                    <%=usu.getNombreusuario()%>
+                                    <%= usu.getNombreusuario() %>
                                     <br>
-                                    <% }%>
                                 </center>
                                 <form action="svEditusu" method="POST" enctype="multipart/form-data">
                                     <div class="row mb-3">
