@@ -23,7 +23,7 @@ import javax.servlet.http.Part;
 import logica.Controladora;
 import logica.Datos;
 import logica.Usuario;
-
+import java.util.UUID;
 /**
  *
  * @author agude
@@ -79,34 +79,54 @@ public class svEditusu extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        processRequest(request, response);
 
-        String nombreusuario = request.getParameter("nombreusuario");
-        String contrasenia = request.getParameter("contrasenia");
-        String rol = request.getParameter("rol");
-        String image = request.getParameter("image");
+        Usuario usu = (Usuario) request.getSession().getAttribute("usuEditar");
+        if (usu == null) {
+            response.sendError(HttpServletResponse.SC_NOT_FOUND, "Usuario no encontrado");
+            return;
+        }
+
+        usu.setNombreusuario(request.getParameter("nombreusuario"));
+        usu.setContrasenia(request.getParameter("contrasenia"));
+        usu.setRol(request.getParameter("rol"));
+
         Part part = request.getPart("image");
-        
-        if (part == null) {
-                System.out.println("No ha seleccionado un archivo");
+
+        // Si no eligió una imagen nueva, se conserva la ruta actual.
+        if (part != null && part.getSize() > 0) {
+            Datos datos = control.traerDatos(1);
+            if (datos == null || datos.getRuta() == null) {
+                throw new ServletException("No está configurada la ruta de imágenes en datos (ID 1)");
+            }
+
+            String nombreOriginal = part.getSubmittedFileName();
+            if (nombreOriginal == null || nombreOriginal.trim().isEmpty()) {
+                response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Archivo inválido");
                 return;
             }
-            
-            if (isExtension(part.getSubmittedFileName(), extens)) {
-                Datos datos = new Datos();
-                datos= control.traerDatos(1);
-                String pathFiles= datos.getRuta();
-                File uploads = new File(pathFiles);
-                Files.createDirectories(uploads.toPath());
-                String archivo = saveFile(part, uploads);
+
+            nombreOriginal = nombreOriginal.replace('\\', '/');
+            String extension = nombreOriginal.substring(nombreOriginal.lastIndexOf('.') + 1)
+                    .toLowerCase(java.util.Locale.ROOT);
+
+            if (!extension.equals("jpg") && !extension.equals("jpeg") && !extension.equals("png")) {
+                response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Solo se permiten imágenes JPG o PNG");
+                return;
             }
-        
-        Usuario usu = (Usuario) request.getSession().getAttribute("usuEditar");
-        usu.setNombreusuario(nombreusuario);
-        usu.setContrasenia(contrasenia);
-        usu.setRol(rol);
-        usu.setImage("img/" + part.getSubmittedFileName());
-       
+
+            String nombreArchivo = UUID.randomUUID().toString() + "." + extension;
+            File carpeta = new File(datos.getRuta());
+            Files.createDirectories(carpeta.toPath());
+
+            Path destino = carpeta.toPath().resolve(nombreArchivo);
+            try (InputStream entrada = part.getInputStream()) {
+                Files.copy(entrada, destino);
+            }
+
+            // Ruta relativa que svImagen usa para encontrar el archivo bajo /data.
+            usu.setImage("img/" + nombreArchivo);
+        }
+
         control.editarUsuario(usu);
         response.sendRedirect("svUsuario");
     }

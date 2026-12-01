@@ -60,7 +60,7 @@
                                         <center>
                                             <div class="col-md-3">
                                                 <div class="form-floating">
-                                                    <input class="form-control" name = "image" id="image" type="file" placeholder="Ingrese la imagen" required/>
+                                                    <input class="form-control" name = "image" id="image" type="file" placeholder="Ingrese la imagen"/>
                                                     <label for="inputUser">Imagen de perfil</label>
                                                 </div>
                                             </div>
