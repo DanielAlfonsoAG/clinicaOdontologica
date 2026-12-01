@@ -17,7 +17,11 @@
                                 }else{ 
                                 %>
                                 <div class="profile-container">
-                                    <img src="<%=request.getSession().getAttribute("image")%>" alt="alt"/>
+                                    <img src="<%= request.getContextPath() %>/svImagen?path=<%=
+                                        java.net.URLEncoder.encode(
+                                            (String) session.getAttribute("image"), "UTF-8"
+                                        )
+                                    %>" alt="Perfil">
                                 </div>
                                 <br>
                                 <%=request.getSession().getAttribute("usuario")%>
